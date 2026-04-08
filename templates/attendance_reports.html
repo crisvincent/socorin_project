@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Reports</title>
+
+<style>
+body{display:flex;background:#f4f6f9;font-family:Arial;}
+.sidebar{width:230px;background:#2f3542;color:white;padding:20px;}
+.sidebar a{display:block;color:white;padding:10px;margin:5px 0;text-decoration:none;}
+.main{flex:1;padding:30px;}
+table{width:100%;border-collapse:collapse;background:white;}
+th,td{border:1px solid #ccc;padding:10px;text-align:center;}
+th{background:#3742fa;color:white;}
+</style>
+</head>
+
+<body>
+
+<div class="sidebar">
+<h2>User</h2>
+<a href="/userdashboard">Dashboard</a>
+<a href="#">Settings</a>
+<a href="/logout">Logout</a>
+</div>
+
+<div class="main">
+
+<h2>Your Attendance</h2>
+
+<button onclick="location.href='/userdashboard'">Go Back</button><br><br>
+
+<table>
+<tr>
+<th>Event</th><th>Date</th><th>Morning In</th><th>Morning Out</th><th>Afternoon In</th><th>Afternoon Out</th>
+</tr>
+
+{% for r in records %}
+<tr>
+<td>{{ r.event }}</td>
+<td>{{ r.date }}</td>
+<td>{{ r.morning_in }}</td>
+<td>{{ r.morning_out }}</td>
+<td>{{ r.afternoon_in }}</td>
+<td>{{ r.afternoon_out }}</td>
+</tr>
+{% endfor %}
+
+</table>
+
+</div>
+
+</body>
+</html>

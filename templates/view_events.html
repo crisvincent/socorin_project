@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Events</title>
+
+<style>
+body{display:flex;background:#f4f6f9;font-family:Arial;}
+.sidebar{width:230px;background:#2f3542;color:white;padding:20px;}
+.sidebar a{display:block;color:white;padding:10px;margin:5px 0;text-decoration:none;}
+.main{flex:1;padding:30px;}
+.card{background:white;padding:20px;margin-bottom:10px;border-radius:10px;}
+</style>
+
+<script>
+function searchEvent(){
+let input=document.getElementById("search").value.toLowerCase();
+let cards=document.getElementsByClassName("card");
+
+for(let i=0;i<cards.length;i++){
+let text=cards[i].innerText.toLowerCase();
+cards[i].style.display = text.includes(input) ? "" : "none";
+}
+}
+</script>
+
+</head>
+<body>
+
+<div class="sidebar">
+<h2>Admin</h2>
+<a href="/admindashboard">Dashboard</a>
+<a href="/add_event">Add Event</a>
+<a href="/edit_event">Edit Event</a>
+<a href="/delete_event">Delete Event</a>
+<a href="/logout">Logout</a>
+</div>
+
+<div class="main">
+
+<h2>All Events</h2>
+
+<button onclick="location.href='/admindashboard'">Go Back</button><br><br>
+
+<input type="text" id="search" onkeyup="searchEvent()" placeholder="Search events"><br><br>
+
+{% for e in events %}
+<div class="card">
+<p>{{ e[0] }} - {{ e[1] }}</p>
+</div>
+{% endfor %}
+
+</div>
+
+</body>
+</html>

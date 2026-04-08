@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Attendance Reports</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:0;background:#f4f6f9;}
+.main-content{margin-left:240px;padding:30px;}
+.btn{background:#3742fa;color:white;padding:10px 15px;border:none;border-radius:4px;cursor:pointer;margin-bottom:10px;}
+.btn:hover{background:#2f35d0;}
+table{width:100%;border-collapse:collapse;background:white;}
+th,td{border:1px solid #ccc;padding:10px;text-align:center;}
+th{background:#3742fa;color:white;}
+tr:nth-child(even){background:#f2f2f2;}
+</style>
+</head>
+<body>
+<div class="main-content">
+<h2>Attendance Reports</h2>
+<button class="btn" onclick="window.location.href='/userdashboard'">Go Back to Dashboard</button>
+<table>
+<thead>
+<tr>
+<th>Event Name</th><th>Date</th><th>Morning In</th><th>Morning Out</th><th>Afternoon In</th><th>Afternoon Out</th>
+</tr>
+</thead>
+<tbody>
+<tr><td>SQUAA</td><td>January 1</td><td>08:00 AM</td><td>12:00 PM</td><td>01:00 PM</td><td>04:00 PM</td></tr>
+<tr><td>Foundation Day</td><td>February 2</td><td>08:15 AM</td><td>12:00 PM</td><td>01:00 PM</td><td></td></tr>
+<tr><td>CSM Day</td><td>March 3</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>CTE Day</td><td>April 4</td><td></td><td></td><td></td><td></td></tr>
+<tr><td>Intramurals</td><td>May 5</td><td></td><td></td><td></td><td></td></tr>
+</tbody>
+</table>
+</div>
+</body>
+</html>

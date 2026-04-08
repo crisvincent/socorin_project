@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin - Events</title>
+<style>
+body{font-family:Arial;background:#f4f6f9;padding:30px;}
+.container{max-width:800px;margin:auto;background:white;padding:25px;border-radius:10px;box-shadow:0 4px 10px rgba(0,0,0,0.1);}
+input[type="text"]{width:100%;padding:10px;margin-bottom:10px;border-radius:5px;border:1px solid #ccc;}
+table{width:100%;border-collapse:collapse;margin-top:10px;}
+th,td{padding:10px;text-align:center;border:1px solid #ccc;}
+th{background:#3742fa;color:white;}
+tr:nth-child(even){background:#f2f2f2;}
+button{padding:6px 10px;border:none;border-radius:5px;background:#3742fa;color:white;cursor:pointer;}
+</style>
+</head>
+<body>
+<div class="container">
+<a href="{{ url_for('admindashboard') }}"><button>Go Back to Dashboard</button></a>
+<input type="text" placeholder="Search Events" onkeyup="searchEvents()" id="searchInput" value="{{ search_query }}">
+<table id="eventsTable">
+<thead>
+<tr>
+<th>Event Name</th>
+<th>Date</th>
+</tr>
+</thead>
+<tbody>
+{% for e in events %}
+<tr>
+<td>{{ e['name'] }}</td>
+<td>{{ e['date'] }}</td>
+</tr>
+{% endfor %}
+</tbody>
+</table>
+</div>
+<script>
+function searchEvents(){
+  var input=document.getElementById("searchInput").value.toLowerCase();
+  var table=document.getElementById("eventsTable");
+  var trs=table.getElementsByTagName("tr");
+  for(var i=1;i<trs.length;i++){
+    var td=trs[i].getElementsByTagName("td")[0];
+    trs[i].style.display=td && td.innerText.toLowerCase().includes(input) ? "" : "none";
+  }
+}
+</script>
+</body>
+</html>

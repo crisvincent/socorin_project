@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        body { display: flex; margin: 0; font-family: Arial, sans-serif; }
+        .sidebar {
+            width: 200px; background-color: #f2f2f2; height: 100vh; padding: 20px; box-sizing: border-box;
+        }
+        .sidebar a, .sidebar div a {
+            display: block; margin: 10px 0; text-decoration: none; color: black;
+        }
+        .sidebar div { margin-left: 10px; }
+        .main-content { flex: 1; padding: 20px; }
+        button { margin: 10px 0; padding: 10px 15px; }
+    </style>
+</head>
+<body>
+    <div class="sidebar">
+        <a href="{{ url_for('admindashboard') }}">Dashboard</a>
+        <div>
+            Settings
+            <a href="{{ url_for('add_event') }}">Add Event</a>
+            <a href="#">Edit Event</a>
+            <a href="#">Delete Event</a>
+        </div>
+        <a href="{{ url_for('logout') }}">Logout</a>
+    </div>
+
+    <div class="main-content">
+        <h2>Admin Dashboard</h2>
+        <button onclick="location.href='{{ url_for('admin_view_events') }}'">View Events</button><br>
+        <button onclick="location.href='{{ url_for('admin_generate_reports') }}'">Generate Reports</button>
+    </div>
+</body>
+</html>

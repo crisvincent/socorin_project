@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Attendance Reports</title>
+    <style>
+        body { font-family: Arial; background: #f4f6f9; padding: 30px; }
+        .container { max-width: 900px; margin: auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; }
+        th, td { padding: 10px; text-align: center; border: 1px solid #ccc; }
+        th { background: #3742fa; color: white; }
+        tr:nth-child(even) { background: #f2f2f2; }
+        h2 { margin-bottom: 10px; }
+    </style>
+</head>
+<body>
+<div class="container">
+    <h2>My Attendance Reports</h2>
+    <table>
+        <thead>
+            <tr>
+                <th>Username</th>
+                <th>Event Name</th>
+                <th>Date</th>
+                <th>Morning Time-In</th>
+                <th>Morning Time-Out</th>
+                <th>Afternoon Time-In</th>
+                <th>Afternoon Time-Out</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in records %}
+            <tr>
+                <td>{{ row['username'] }}</td>
+                <td>{{ row['event_name'] }}</td>
+                <td>{{ row['date'] }}</td>
+                <td>{{ row['morning_in'] }}</td>
+                <td>{{ row['morning_out'] }}</td>
+                <td>{{ row['afternoon_in'] }}</td>
+                <td>{{ row['afternoon_out'] }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

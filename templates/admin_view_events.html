@@ -1,0 +1,52 @@
+<!-- templates/admin_view_events.html -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - View Events</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 20px; }
+        .button { padding: 8px 16px; margin: 5px; background-color: #3498db; color: white; border: none; cursor: pointer; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background-color: #f2f2f2; }
+        input[type="text"] { padding: 5px; width: 200px; }
+    </style>
+</head>
+<body>
+    <h2>Admin - View Events</h2>
+
+    <!-- Go Back Button -->
+    <button class="button" onclick="window.location.href='{{ url_for('admindashboard') }}'">Go Back to Dashboard</button>
+
+    <!-- Search Bar -->
+    <form method="GET" action="{{ url_for('admin_view_events') }}">
+        <input type="text" name="search" placeholder="Search events..." value="{{ search or '' }}">
+        <button class="button" type="submit">Search</button>
+    </form>
+
+    <!-- Event Table -->
+    <table>
+        <thead>
+            <tr>
+                <th>Event Name</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% if events %}
+                {% for event in events %}
+                <tr>
+                    <td>{{ event.name }}</td>
+                    <td>{{ event.date }}</td>
+                </tr>
+                {% endfor %}
+            {% else %}
+                <tr>
+                    <td colspan="2">No events found.</td>
+                </tr>
+            {% endif %}
+        </tbody>
+    </table>
+</body>
+</html>

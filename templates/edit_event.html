@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Edit Event</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:0;background:#f4f6f9;}
+.main-content{margin-left:240px;padding:30px;}
+input[type="text"], input[type="date"]{padding:8px;width:300px;margin-bottom:15px;border:1px solid #ccc;border-radius:4px;}
+.btn{background:#3742fa;color:white;padding:10px 15px;border:none;border-radius:4px;cursor:pointer;}
+.btn:hover{background:#2f35d0;}
+</style>
+</head>
+<body>
+<div class="main-content">
+<h2>Edit Event</h2>
+<form method="POST" action="/edit_event">
+<label>Select Event:</label><br>
+<select name="event_id" required>
+<option value="1">SQUAA</option>
+<option value="2">Foundation Day</option>
+<option value="3">CSM Day</option>
+<option value="4">CTE Day</option>
+<option value="5">Intramurals</option>
+</select><br>
+<label>New Event Name:</label><br>
+<input type="text" name="event_name" required><br>
+<label>New Event Date:</label><br>
+<input type="date" name="event_date" required><br>
+<button class="btn" type="submit">Update Event</button>
+</form>
+</div>
+</body>
+</html>

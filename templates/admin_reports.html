@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin Dashboard</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+display:flex;
+min-height:100vh;
+background:#f4f6f9;
+}
+
+/* SIDEBAR */
+.sidebar{
+width:230px;
+background:#2f3542;
+color:white;
+padding:20px;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:30px;
+}
+
+.sidebar a{
+display:block;
+padding:12px;
+margin-bottom:10px;
+color:white;
+text-decoration:none;
+border-radius:6px;
+}
+
+.sidebar a:hover{
+background:#57606f;
+}
+
+/* MAIN */
+.main{
+flex:1;
+padding:30px;
+}
+
+.header{
+margin-bottom:25px;
+}
+
+/* CARDS */
+.cards{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+}
+
+.card{
+background:white;
+padding:20px;
+border-radius:10px;
+box-shadow:0 4px 10px rgba(0,0,0,0.1);
+}
+
+.card a{
+color:#3742fa;
+text-decoration:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+<h2>Admin</h2>
+
+<a href="{{ url_for('admindashboard') }}">Dashboard</a>
+
+<!-- SETTINGS GROUP -->
+<p style="margin-top:20px;">Settings</p>
+<a href="{{ url_for('add_event') }}">Add Event</a>
+<a href="{{ url_for('edit_event') }}">Edit Event</a>
+<a href="{{ url_for('delete_event') }}">Delete Event</a>
+
+<a href="{{ url_for('logout') }}">Logout</a>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+<div class="header">
+<h1>Admin Dashboard</h1>
+<p>Welcome, Administrator</p>
+</div>
+
+<div class="cards">
+
+<div class="card">
+<h3>View Events</h3>
+<p>See all events</p>
+<a href="{{ url_for('view_events') }}">Open</a>
+</div>
+
+<div class="card">
+<h3>Generate Reports</h3>
+<p>View all user attendance</p>
+<a href="{{ url_for('admin_reports') }}">Open</a>
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>

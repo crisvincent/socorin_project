@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Events</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, Helvetica, sans-serif;
+        }
+        body {
+            display: flex;
+            min-height: 100vh;
+            background: #f4f6f9;
+        }
+        /* Sidebar */
+        .sidebar {
+            width: 230px;
+            background: #2f3542;
+            color: white;
+            padding: 20px;
+        }
+        .sidebar h2 {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .sidebar a {
+            display: block;
+            padding: 12px;
+            margin-bottom: 8px;
+            color: white;
+            text-decoration: none;
+            border-radius: 6px;
+            transition: background 0.2s;
+        }
+        .sidebar a:hover {
+            background: #57606f;
+        }
+        /* Main Content */
+        .main {
+            flex: 1;
+            padding: 30px;
+        }
+        .header {
+            margin-bottom: 25px;
+        }
+        .events-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+        .event-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        .event-card button {
+            margin-top: 10px;
+            padding: 10px 20px;
+            border: none;
+            background: #3742fa;
+            color: white;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .event-card button:hover {
+            background: #2f3542;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <h2>User</h2>
+        <a href="{{ url_for('userdashboard') }}">Dashboard</a>
+        <a href="#">Settings</a>
+        <a href="{{ url_for('login') }}">Logout</a>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main">
+        <div class="header">
+            <h1>Events</h1>
+            <p>Welcome, {{ message }}</p>
+        </div>
+
+        <div class="events-container">
+            {% for event in events %}
+            <div class="event-card">
+                <h3>{{ event }}</h3>
+                <form action="{{ url_for('attendance', event_name=event) }}" method="get">
+    <button type="submit">Select Event</button>
+                </form>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Delete Event</title>
+<style>
+body{font-family:Arial,sans-serif;margin:0;padding:0;background:#f4f6f9;}
+.main-content{margin-left:240px;padding:30px;}
+select{padding:8px;width:300px;margin-bottom:15px;border:1px solid #ccc;border-radius:4px;}
+.btn{background:#3742fa;color:white;padding:10px 15px;border:none;border-radius:4px;cursor:pointer;}
+.btn:hover{background:#2f35d0;}
+</style>
+</head>
+<body>
+<div class="main-content">
+<h2>Delete Event</h2>
+<form method="POST" action="/delete_event">
+<label>Select Event to Delete:</label><br>
+<select name="event_id" required>
+<option value="1">SQUAA</option>
+<option value="2">Foundation Day</option>
+<option value="3">CSM Day</option>
+<option value="4">CTE Day</option>
+<option value="5">Intramurals</option>
+</select><br>
+<button class="btn" type="submit">Delete Event</button>
+</form>
+</div>
+</body>
+</html>
