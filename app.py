@@ -9,7 +9,7 @@ users = {
     'pangit': ['user123', 'user']
 }
 
-# Events
+# Events #------------just add something there
 events = [
     {'id': 1, 'name': 'Event 1', 'date': '2026-04-10'},
     {'id': 2, 'name': 'Event 2', 'date': '2026-04-12'},
